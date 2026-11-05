@@ -21,7 +21,7 @@ import {
 } from "@/components/ui/dialog"
 import { MdEdit } from "react-icons/md";
 import { FaPlus } from "react-icons/fa6";
-import { FaUserPlus, FaUserCheck } from "react-icons/fa";
+import { FaUserPlus, FaUserCheck, FaUserTimes } from "react-icons/fa";
 import axios from "axios";
 import { Outlet, useNavigate, useParams } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
@@ -37,6 +37,7 @@ const Profile = () => {
   const coverPhoto = userProfile.coverPhoto || defaultCoverImage
   const profilePicRef = useRef()
   const coverPicRef = useRef()
+  const isUserProfile = params.id === user?._id.toString()
 
 
   const fetchUserProfile = async (req,res) => {
@@ -154,13 +155,17 @@ const Profile = () => {
             alt="cover"
             className="rounded-b-md w-full lg:w-240 h-60 md:h-100 object-cover"
           />
-          <div className="absolute right-5 md:right-55 bottom-3 md:bottom-5 flex items-center gap-2 bg-white hover:bg-gray-100 cursor-pointer text-black py-2 px-3 rounded-md">
-            <IoCamera className="text-lg" />
-            <span
-              className="text-[15px] font-medium"
-              onClick={() => coverPicRef.current.click()}
-            >Add Cover Photo</span>
-          </div>
+          {
+            isUserProfile && (
+                <div className="absolute right-5 md:right-55 bottom-3 md:bottom-5 flex items-center gap-2 bg-white hover:bg-gray-100 cursor-pointer text-black py-2 px-3 rounded-md">
+                  <IoCamera className="text-lg" />
+                  <span
+                    className="text-[15px] font-medium"
+                    onClick={() => coverPicRef.current.click()}
+                  >Add Cover Photo</span>
+                </div>
+            )
+          }
         </div>
       </div>
 
@@ -244,6 +249,10 @@ const Profile = () => {
                         <button className="bg-[#0866ff] hover:bg-[#0a54cb] flex items-center gap-2 cursor-pointer text-white px-2.5 py-1.5 rounded-md">
                           <FaUserPlus/>
                           <span>Add friend</span>
+                        </button>
+                        <button className="bg-[#0866ff] hover:bg-[#0a54cb] flex items-center gap-2 cursor-pointer text-white px-2.5 py-1.5 rounded-md">
+                          <FaUserTimes />
+                          <span>Cancel Request</span>
                         </button>
                         <button className="bg-[#0866ff] hover:bg-[#0a54cb] flex items-center gap-2 cursor-pointer text-white px-2.5 py-1.5 rounded-md">
                           <span>Confirm Request</span>
