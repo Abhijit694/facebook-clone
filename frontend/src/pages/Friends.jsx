@@ -23,10 +23,10 @@ const Friends = () => {
   },[location.pathname])
 
   return (
-    <div className='mt-14 w-full bg-white' >
+    <div className=' h-screen w-full bg-[#f2f4f7]' >
 
       {/* Friends page Sidebar */}
-      <div className='fixed top-20 left-0 w-70 h-50 p-5 bg-white rounded-md'>
+      <div className='fixed top-30 left-0 w-70 h-50 p-5 bg-white rounded-md'>
         <div
           className={`${selectedOption === "allFriends" ? "bg-gray-200" : ""} h-12 flex justify-between items-center cursor-pointer hover:bg-gray-100 rounded-lg px-4`}
           onClick={() => navigate("/friends/list")}
@@ -51,7 +51,7 @@ const Friends = () => {
       </div>
 
       {/* content */}
-      <div className='ml-80 mt-20 w-200 bg-green-400' >
+      <div className='pt-20 ml-80 w-200' >
         <Outlet/>
       </div>
     </div>
