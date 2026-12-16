@@ -244,22 +244,43 @@ const Profile = () => {
                           <span>Edit profile</span>
                         </button>
                       </>
-                      ) : (
-                      <>
-                        <button className="bg-[#0866ff] hover:bg-[#0a54cb] flex items-center gap-2 cursor-pointer text-white px-2.5 py-1.5 rounded-md">
-                          <FaUserPlus/>
-                          <span>Add friend</span>
-                        </button>
-                        <button className="bg-[#0866ff] hover:bg-[#0a54cb] flex items-center gap-2 cursor-pointer text-white px-2.5 py-1.5 rounded-md">
-                          <FaUserTimes />
-                          <span>Cancel Request</span>
-                        </button>
-                        <button className="bg-[#0866ff] hover:bg-[#0a54cb] flex items-center gap-2 cursor-pointer text-white px-2.5 py-1.5 rounded-md">
-                          <span>Confirm Request</span>
-                        </button>
-                        <button className="bg-gray-200 hover:bg-gray-300 dark:bg-gray-100 dark:hover:bg-gray-200 flex items-center gap-2 cursor-pointer text-black px-2.5 py-1.5 rounded-md">
-                          <span>Delete Request</span>
-                        </button>
+                      ) : (<>{
+                        user?.friendRequests?.includes(userProfile?._id) ? (<>
+                          <button className="bg-[#0866ff] hover:bg-[#0a54cb] flex items-center gap-2 cursor-pointer text-white px-2.5 py-1.5 rounded-md">
+                            <span>Confirm Request</span>
+                          </button>
+                          <button className="bg-gray-200 hover:bg-gray-300 dark:bg-gray-100 dark:hover:bg-gray-200 flex items-center gap-2 cursor-pointer text-black px-2.5 py-1.5 rounded-md">
+                            <span>Delete Request</span>
+                          </button>
+                        </>) : (<>
+                          {
+                            user?.friends.includes(userProfile?._id) ? (
+                              <button className="bg-gray-200 hover:bg-gray-300 dark:bg-gray-100 dark:hover:bg-gray-200 flex items-center gap-2 cursor-pointer text-black px-2.5 py-1.5 rounded-md">
+                                <span>Unfriend</span>
+                              </button>
+                            ) : (<>
+                              {
+                                user?.sentRequests.includes(userProfile?._id) ? (
+                                  <button className="bg-[#0866ff] hover:bg-[#0a54cb] flex items-center gap-2 cursor-pointer text-white px-2.5 py-1.5 rounded-md">
+                                    <FaUserTimes />
+                                    <span>Cancel Request</span>
+                                  </button>
+                                ) : (
+                                  <button className="bg-[#0866ff] hover:bg-[#0a54cb] flex items-center gap-2 cursor-pointer text-white px-2.5 py-1.5 rounded-md">
+                                    <FaUserPlus/>
+                                    <span>Add friend</span>
+                                  </button>
+                                )
+                              }
+                            </>)
+                          }
+                        </>)
+                      }
+                      
+                        
+                        
+                        
+                        
                       </>
                       )
                     }
