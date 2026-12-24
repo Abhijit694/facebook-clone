@@ -234,9 +234,12 @@ export const getAllFriendRequests = async (req,res) => {
 export const getAllSentRequests = async (req,res) => {
     try {
         const userId = req.id
-        const user = await User.findById(userId)
-        .populate("sentRequests", "firstname lastname profilePicture")
+        const page = parseInt(req.query.page) || 1
+        const limit = parseInt(req.query.limit) || 10
+        const skip = (page - 1) * limit
 
+
+        const user = await User.findById(userId)
         if(!user){
             return res.status(404).json({
                 success: false,
@@ -244,9 +247,22 @@ export const getAllSentRequests = async (req,res) => {
             })
         }
 
+        // get totol count of all sent friends requests for hasmore ligic
+        const totalSentRequests = user.sentRequests.length
+        const totalPages = Math.ceil(totalSentRequests / limit)
+
+        // Paginated sentRequests
+        const sentRequests = await User.find({ _id : { $in: user.sentRequests }})
+            .skip(skip)
+            .limit(limit)
+            .select("firstname lastname profilePicture");
+        
         return res.status(200).json({
             success: true,
-            sentRequests: user?.sentRequests,
+            sentRequests,
+            totalPages,
+            totalSentRequests,
+            hasMore: skip + limit < totalSentRequests,
             message: "All sent requests fetched"
         })
     } catch (error) {
