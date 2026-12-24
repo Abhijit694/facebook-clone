@@ -271,7 +271,8 @@ export const getAllFriends = async (req, res) => {
         }
 
         // Get total count for hasMore logic
-        const totalFriends = user.friends.length;
+        const totalFriends = user.friends.length;       // const totalPosts = await Post.countDocuments() for counting total posts
+        const totalPages =  Math.ceil(totalFriends / limit)
 
         // Fetch paginated friends
         const friends = await User.find({ _id: { $in: user.friends } })
@@ -282,6 +283,8 @@ export const getAllFriends = async (req, res) => {
         return res.status(200).json({
             success: true,
             friends,
+            totalPages,
+            totalFriends,
             hasMore: skip + limit < totalFriends,
             message: "Friends fetched successfully"
         });
