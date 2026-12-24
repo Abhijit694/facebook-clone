@@ -203,23 +203,34 @@ export const cancelFriendRequest = async (req,res) => {
 export const getAllFriendRequests = async (req,res) => {
     try {
         const userId = req.id
+        const page = parseInt(req.query.page) || 1
+        const limit = parseInt(req.query.limit) || 10
+        const skip = (page - 1) * limit
     
-        const user = await User.findById(userId).populate({
-            path: "friendRequests",
-            select: "firstname lastname profilePicture"
-        })
-    
+        const user = await User.findById(userId)
         if(!user){
             return res.status(404).json({
                 success: false,
                 message: "User not found"
             })
         }
+
+        const totalReceivedRequests = user.friendRequests.length
+        const totalPages = Math.ceil(totalReceivedRequests / limit)
+
+        // paginated requests
+        const friendRequests = await User.find({ _id: { $in: user.friendRequests} })
+            .skip(skip)
+            .limit(limit)
+            .select("firstname lastname profilePicture")
     
         return res.status(200).json({
             success: true,
-            friendRequests: user?.friendRequests,
-            message: "ll friend requests fetched"
+            friendRequests,
+            totalPages,
+            totalReceivedRequests,
+            hasmore: skip + limit < totalReceivedRequests,
+            message: "all friend requests fetched"
         })
     } catch (error) {
         console.log(error)
