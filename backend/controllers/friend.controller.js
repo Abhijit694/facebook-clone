@@ -275,6 +275,8 @@ export const getAllSentRequests = async (req,res) => {
             sentRequests,
             totalPages,
             totalSentRequests,
+            currentPage: page,
+            itemsPerPage: limit,
             hasMore: skip + limit < totalSentRequests,
             message: "All sent requests fetched"
         })
