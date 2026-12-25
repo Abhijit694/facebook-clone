@@ -314,6 +314,8 @@ export const getAllFriends = async (req, res) => {
             friends,
             totalPages,
             totalFriends,
+            currentPage: page,
+            itemsPerPage: limit,
             hasMore: skip + limit < totalFriends,
             message: "Friends fetched successfully"
         });
