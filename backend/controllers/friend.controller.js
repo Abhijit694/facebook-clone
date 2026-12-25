@@ -229,6 +229,8 @@ export const getAllFriendRequests = async (req,res) => {
             friendRequests,
             totalPages,
             totalReceivedRequests,
+            currentPage: page,
+            itemsPerPage: limit,
             hasmore: skip + limit < totalReceivedRequests,
             message: "all friend requests fetched"
         })
