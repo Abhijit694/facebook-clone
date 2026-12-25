@@ -21,17 +21,17 @@ export const cancelFriendRequest = async (receiverId) => {
     return data
 }
 
-export const getAllFriendRequests = async () => {
-    const { data } = await api.get(`/requests/received`)
+export const getAllFriendRequests = async (page = 1, limit = 10) => {
+    const { data } = await api.get(`/requests/received?page=${page}&limit=${limit}`)
     return data     // Returns { success,friendRequests,totalPages,totalReceivedRequests,hasmore,currentPage,itemsPerPage,message }
 }
 
-export const getAllSentRequests = async () => {
-    const { data } = await api.get(`/requests/sent`)
+export const getAllSentRequests = async (page = 1, limit = 10) => {
+    const { data } = await api.get(`/requests/sent?page=${page}&limit=${limit}`)
     return data     // Returns { success,friendRequests,totalPages,totalReceivedRequests,hasmore,currentPage,itemsPerPage,message }
 }
 
 export const getAllFriends = async (page = 1, limit = 10) => {
-    const { data } = await api.get(`friends?page=${page}&limit=${limit}`)
+    const { data } = await api.get(`/friends?page=${page}&limit=${limit}`)
     return data     // Returns { success,friendRequests,totalPages,totalReceivedRequests,hasmore,currentPage,itemsPerPage,message }
 }
