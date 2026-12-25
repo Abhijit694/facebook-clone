@@ -3,7 +3,7 @@ import axios from 'axios'
 
 const api = axios.create({
     baseURL: "http://localhost:8000/api/v1",    // Backend URL
-    withCredentials: true,  // If using cookies for auth
+    withCredentials: true,                      // If using cookies for auth
 })
 
 
