@@ -226,7 +226,7 @@ export const getAllFriendRequests = async (req,res) => {
     
         return res.status(200).json({
             success: true,
-            friendRequests,
+            data: friendRequests,
             totalPages,
             totalReceivedRequests,
             currentPage: page,
@@ -272,7 +272,7 @@ export const getAllSentRequests = async (req,res) => {
         
         return res.status(200).json({
             success: true,
-            sentRequests,
+            data: sentRequests,
             totalPages,
             totalSentRequests,
             currentPage: page,
@@ -313,7 +313,7 @@ export const getAllFriends = async (req, res) => {
 
         return res.status(200).json({
             success: true,
-            friends,
+            data: friends,
             totalPages,
             totalFriends,
             currentPage: page,
